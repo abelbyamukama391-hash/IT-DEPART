@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>REGISTRATION - Curtin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>CURTIN UNIVERSITY OF TECHNOLOGY</h1></header>
+<nav>
+  <a href="index.html">HOME</a>
+  <a href="COURSES.html">COURSES</a>
+  <a href="UNITS.html">UNITS</a>
+  <a href="STAFF.html">STAFF</a>
+  <a href="REGISTRATION.html">REGISTRATION</a>
+</nav>
+<div class="container">
+  <h2>REGISTRATION FORM</h2>
+  <div class="form-row">
+    <div class="form-left">
+      <p><label>Surname: <input type="text"></label></p>
+      <p><label>Other Names: <input type="text"></label></p>
+      <p><label>Date Of Birth: <input type="date"></label></p>
+      <p><label>Place Of Birth: <input type="text"></label></p>
+      <p><label>Gender: <select><option>Male</option><option>Female</option></select></label></p>
+      <p><label>Country: <input type="text"></label></p>
+      <p><label>District: <input type="text"></label></p>
+      <p><label>Email: <input type="email"></label></p>
+      <p><label>Academic Qualification: <input type="text"></label></p>
+      <p><label>Religion: <input type="text"></label></p>
+      <p><label>Marital Status: <select><option>Single</option><option>Married</option></select></label></p>
+    </div>
+    <div class="form-right" style="text-align:center;">
+      <p><strong>Passport Size Photo</strong></p>
+      <label for="photoInput" style="cursor:pointer;">
+        <div style="border:2px solid #000; width:120px; height:140px; margin:auto; background:#eee; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+          <img id="preview" src="" style="width:100%; height:100%; object-fit:cover; display:none;">
+          <span id="photoText">PHOTO</span>
+        </div>
+      </label>
+      <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="loadPhoto(event)">
+      <p style="font-size:11px;">Click PHOTO to upload</p>
+      <br>
+      <p>Signature: ___________</p>
+      <p>Date: <input type="date"></p>
+    </div>
+  </div>
+  <br>
+  <button type="submit">Submit Registration</button>
+</div>
+<footer>&copy; 2026 Curtin University ICT</footer>
+
+<script>
+function loadPhoto(event){
+  var img = document.getElementById('preview');
+  var text = document.getElementById('photoText');
+  img.src = URL.createObjectURL(event.target.files[0]);
+  img.style.display = 'block';
+  text.style.display = 'none';
+}
+</script>
+</body>
+</html>
